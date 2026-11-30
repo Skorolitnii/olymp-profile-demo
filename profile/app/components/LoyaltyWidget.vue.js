@@ -70,7 +70,7 @@ const questArtwork = new URL("../assets/quest-artwork-transparent.png", import.m
 const topGlow = new URL("../assets/top-glow.svg", import.meta.url).href;
 import LoyaltyAvatar from "./LoyaltyAvatar.vue.js?rev=games-levels";
 import LoyaltyExpandedProfile from "./LoyaltyExpandedProfile.vue.js?rev=two-variants";
-import LoyaltyProgram from "./LoyaltyProgram.vue.js?rev=vertical-games";
+import LoyaltyProgram from "./LoyaltyProgram.vue.js?rev=map-hidpi";
 import LoyaltyRanking from "./LoyaltyRanking.vue.js?rev=level-ranking";
 import LoyaltyVipBadge from "./LoyaltyVipBadge.vue.js?rev=vip-levels";
 

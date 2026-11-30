@@ -19,7 +19,10 @@ const _hoisted_7 = ["src"]
 import { useI18n } from 'vue-i18n'
 const chevron = new URL("../assets/chevron-right.svg", import.meta.url).href;
 const loyaltyIcon = new URL("../assets/loyalty-level.svg", import.meta.url).href;
-const map = new URL("../assets/loyalty-program-map.png", import.meta.url).href;
+const map1x = new URL("../assets/loyalty-program-map-1x.png", import.meta.url).href;
+const map2x = new URL("../assets/loyalty-program-map-2x.png", import.meta.url).href;
+const map3x = new URL("../assets/loyalty-program-map-3x.png", import.meta.url).href;
+const map4x = new URL("../assets/loyalty-program-map-4x.png", import.meta.url).href;
 const temple = new URL("../assets/temple.png", import.meta.url).href;
 
 
@@ -34,6 +37,7 @@ export default {
 
 const props = __props
 const { t } = useI18n()
+const mapSources = `${map1x} 1x, ${map2x} 2x, ${map3x} 3x, ${map4x} 4x`
 
 return (_ctx, _cache) => {
   return (_openBlock(), _createBlock(_resolveDynamicComponent(props.url ? 'a' : 'div'), {
@@ -48,7 +52,8 @@ return (_ctx, _cache) => {
       (props.variant === '2')
         ? (_openBlock(), _createElementBlock("span", _hoisted_1, [
             _createElementVNode("img", {
-              src: _unref(map),
+              src: _unref(map1x),
+              srcset: mapSources,
               alt: ""
             }, null, 8 /* PROPS */, _hoisted_2)
           ]))
