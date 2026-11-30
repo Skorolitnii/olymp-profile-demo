@@ -1,6 +1,6 @@
 const tabList = document.querySelector('.versions')
 const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'))
-const sizeOptions = Array.from(document.querySelectorAll('[data-card-size]'))
+const programOptions = Array.from(document.querySelectorAll('[data-program-variant]'))
 const animationOptions = Array.from(document.querySelectorAll('[data-shop-animation]'))
 const levelSelect = document.querySelector('#loyalty-level')
 const panel = document.querySelector('#version-preview')
@@ -14,7 +14,7 @@ if (Array.from(levelSelect.options).some((option) => option.value === requestedL
   levelSelect.value = requestedLevel
 }
 let activeVersion = 'v1'
-let activeSize = requested.get('size') === 'lg' ? 'lg' : 'md'
+let activeProgram = requested.get('program') === '2' ? '2' : '1'
 const requestedAnimation = requested.get('animation')
 let activeAnimation = animationOptions.some((option) => option.dataset.shopAnimation === requestedAnimation)
   ? requestedAnimation
@@ -24,7 +24,7 @@ function syncPreview() {
   profileFrame.contentWindow?.postMessage({
     type: 'olymp:profile-selection',
     version: activeVersion,
-    size: activeSize,
+    program: activeProgram,
     animation: activeAnimation,
     level: levelSelect.value,
   }, profileOrigin)
@@ -41,8 +41,9 @@ function updatePreview() {
   for (const url of [pageUrl, profileUrl]) {
     if (activeVersion === 'v1') url.searchParams.delete('version')
     else url.searchParams.set('version', activeVersion)
-    if (activeSize === 'md') url.searchParams.delete('size')
-    else url.searchParams.set('size', activeSize)
+    url.searchParams.delete('size')
+    if (activeProgram === '1') url.searchParams.delete('program')
+    else url.searchParams.set('program', activeProgram)
     if (activeAnimation === 'cart') url.searchParams.delete('animation')
     else url.searchParams.set('animation', activeAnimation)
     if (levelSelect.value === '1') url.searchParams.delete('level')
@@ -80,10 +81,10 @@ function updatePressedOptions(options, dataKey, value) {
 
 for (const tab of tabs) tab.addEventListener('click', () => selectVersion(tab))
 levelSelect.addEventListener('change', updatePreview)
-for (const option of sizeOptions) {
+for (const option of programOptions) {
   option.addEventListener('click', () => {
-    activeSize = option.dataset.cardSize
-    updatePressedOptions(sizeOptions, 'cardSize', activeSize)
+    activeProgram = option.dataset.programVariant
+    updatePressedOptions(programOptions, 'programVariant', activeProgram)
     updatePreview()
   })
 }
@@ -111,6 +112,6 @@ tabList.addEventListener('keydown', (event) => {
   selectVersion(tabs[next], true)
 })
 
-updatePressedOptions(sizeOptions, 'cardSize', activeSize)
+updatePressedOptions(programOptions, 'programVariant', activeProgram)
 updatePressedOptions(animationOptions, 'shopAnimation', activeAnimation)
 selectVersion(tabs.find((tab) => tab.dataset.version === requested.get('version')) || tabs[0])

@@ -1,0 +1,91 @@
+.loyalty-program {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: var(--gap-md);
+  overflow: hidden;
+  min-width: 0;
+  padding: var(--padding-xs) var(--padding-sm);
+  border-radius: var(--border-radius-full);
+  background-color: var(--color-background-page-lvl-1);
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+.loyalty-program_light {
+  border-radius: var(--border-radius-md);
+  background-color: var(--color-background-interactive-fourth-default);
+}
+.loyalty-program__icon {
+  flex: 0 0 var(--size-icon-xs);
+}
+.loyalty-program__title {
+  min-width: 0;
+  overflow-x: clip;
+  margin: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.loyalty-program__temple, .loyalty-program__map {
+  position: absolute;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.loyalty-program__temple {
+  top: -82.06%;
+  right: calc(var(--layout-width) * -0.06188);
+  width: calc(var(--layout-width) * 0.4064);
+  height: 293.82%;
+}
+.loyalty-program__temple img {
+  position: absolute;
+  top: 0;
+  left: -16.14%;
+  width: 125.52%;
+  height: 100%;
+  max-width: none;
+}
+.loyalty-program__map {
+  inset-block-start: calc(-1 * var(--gap-sm));
+  inset-inline-end: 0;
+  width: calc(var(--layout-width) * 89 / 360);
+  aspect-ratio: 89/57;
+}
+.loyalty-program__map img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.loyalty-program_light .loyalty-program__map {
+  inset-block-start: calc(-1 * (var(--gap-xs) + var(--gap-3xs)));
+  inset-inline-end: calc(-1 * var(--gap-xs));
+}
+.loyalty-program {
+  /* ds-custom:loyalty-program-art */
+}
+.loyalty-program_light {
+  backdrop-filter: blur(4px);
+}
+.loyalty-program__temple {
+  mask: url("../assets/temple-mask.svg") 8.378px 1.957px/149.017px 95.908px no-repeat;
+}
+.loyalty-program:not(.loyalty-program_light) .loyalty-program__map {
+  mask: url("../assets/temple-mask.svg") -26.622px -18.305px/149.018px 95.909px no-repeat;
+}
+.loyalty-program {
+  /* /ds-custom */
+}
+@media (hover: hover) {
+  .loyalty-program:is(a):hover {
+    background-color: var(--color-background-button-secondary-hover);
+  }
+}
+.loyalty-program:is(a):active {
+  background-color: var(--color-background-button-secondary-press);
+}
+.loyalty-program:focus-visible {
+  outline: var(--border-width-sm) solid var(--color-border-interactive-focus);
+  outline-offset: calc(-1 * var(--border-width-sm));
+}

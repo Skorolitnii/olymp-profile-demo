@@ -39,10 +39,6 @@ export default {
     navigation: 'Основная навигация',
     games: {
       heading: 'Рекомендованные',
-      all: 'Все',
-      collapse: 'Свернуть',
-      previous: 'Предыдущая игра',
-      next: 'Следующая игра',
       favorite: '{game} — избранное',
     },
     menu: {

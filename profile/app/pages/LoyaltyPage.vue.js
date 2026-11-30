@@ -8,9 +8,9 @@ const _hoisted_1 = {
 const _hoisted_2 = { class: "loyalty-page__body" }
 
 import { computed, onMounted, onUnmounted, ref } from 'vue'
-import LoyaltyWidget from "../components/LoyaltyWidget.vue.js?rev=vip-placement";
+import LoyaltyWidget from "../components/LoyaltyWidget.vue.js?rev=vertical-games";
 import ProfileBalance from "../components/ProfileBalance.vue.js";
-import ProfileGames from "../components/ProfileGames.vue.js?rev=games-levels";
+import ProfileGames from "../components/ProfileGames.vue.js?rev=vertical-games";
 import ProfileMenu from "../components/ProfileMenu.vue.js";
 import ProfileNavbar from "../components/ProfileNavbar.vue.js";
 
@@ -20,7 +20,7 @@ export default {
   props: {
   version: { type: String, default: 'v1' },
   level: { type: Number, default: 1 },
-  cardSize: { type: String, default: 'md' },
+  programVariant: { type: String, default: '1' },
   shopAnimation: { type: String, default: 'cart' },
   links: { type: Object, default: () => ({}) },
   navLinks: { type: Object, default: () => ({}) },
@@ -77,8 +77,7 @@ onMounted(() => {
   profile = header.value.querySelector('.loyalty-widget__expanded, .loyalty-widget__profile')
   profileSurface = header.value.querySelector('.loyalty-widget__profile-surface')
   disappearing = [
-    { element: header.value.querySelector('.loyalty-widget__program'), fadeRate: 3 },
-    { element: header.value.querySelector('.loyalty-widget_wide .loyalty-widget__scene'), fadeRate: 3 },
+    { element: header.value.querySelector('.loyalty-program'), fadeRate: 3 },
     { element: header.value.querySelector('.loyalty-widget__menu'), fadeRate: 1.65, movesUp: true },
     { element: header.value.querySelector('.loyalty-widget__hint'), fadeRate: 1.15, movesUp: true },
   ].filter(({ element }) => element)
@@ -108,12 +107,12 @@ return (_ctx, _cache) => {
       _createVNode(LoyaltyWidget, {
         version: _unref(version),
         level: level.value,
-        "card-size": props.cardSize,
+        "program-variant": props.programVariant,
         "shop-animation": props.shopAnimation,
         "program-url": props.links.loyalty,
         "quests-url": props.links.quests,
         "shop-url": props.links.bonusShop
-      }, null, 8 /* PROPS */, ["version", "level", "card-size", "shop-animation", "program-url", "quests-url", "shop-url"])
+      }, null, 8 /* PROPS */, ["version", "level", "program-variant", "shop-animation", "program-url", "quests-url", "shop-url"])
     ], 512 /* NEED_PATCH */),
     _createElementVNode("main", _hoisted_2, [
       _createVNode(ProfileBalance, {
