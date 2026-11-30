@@ -1,13 +1,13 @@
-import { unref as _unref, createElementVNode as _createElementVNode, createVNode as _createVNode, openBlock as _openBlock, createElementBlock as _createElementBlock, createCommentVNode as _createCommentVNode, toDisplayString as _toDisplayString, createBlock as _createBlock, createTextVNode as _createTextVNode, resolveDynamicComponent as _resolveDynamicComponent, withCtx as _withCtx, renderList as _renderList, Fragment as _Fragment, normalizeClass as _normalizeClass } from "vue"
+import { unref as _unref, createElementVNode as _createElementVNode, openBlock as _openBlock, createBlock as _createBlock, createCommentVNode as _createCommentVNode, createVNode as _createVNode, createElementBlock as _createElementBlock, toDisplayString as _toDisplayString, createTextVNode as _createTextVNode, resolveDynamicComponent as _resolveDynamicComponent, withCtx as _withCtx, renderList as _renderList, Fragment as _Fragment, normalizeClass as _normalizeClass } from "vue"
 
 const _hoisted_1 = ["data-version", "aria-label"]
 const _hoisted_2 = ["src"]
 const _hoisted_3 = {
-  key: 0,
+  key: 1,
   class: "loyalty-widget__expanded"
 }
 const _hoisted_4 = {
-  key: 1,
+  key: 2,
   class: "loyalty-widget__profile",
   "data-name": "loyalty-profile"
 }
@@ -69,7 +69,7 @@ const olpCoin = new URL("../assets/olp-coin.svg", import.meta.url).href;
 const questArtwork = new URL("../assets/quest-artwork-transparent.png", import.meta.url).href;
 const topGlow = new URL("../assets/top-glow.svg", import.meta.url).href;
 import LoyaltyAvatar from "./LoyaltyAvatar.vue.js?rev=games-levels";
-import LoyaltyExpandedProfile from "./LoyaltyExpandedProfile.vue.js?rev=vertical-games";
+import LoyaltyExpandedProfile from "./LoyaltyExpandedProfile.vue.js?rev=two-variants";
 import LoyaltyProgram from "./LoyaltyProgram.vue.js?rev=vertical-games";
 import LoyaltyRanking from "./LoyaltyRanking.vue.js?rev=level-ranking";
 import LoyaltyVipBadge from "./LoyaltyVipBadge.vue.js?rev=vip-levels";
@@ -82,6 +82,7 @@ export default {
   version: { type: String, default: 'v1' },
   level: { type: Number, default: 1 },
   programVariant: { type: String, default: '1' },
+  programSurface: { type: String, default: '' },
   shopAnimation: { type: String, default: 'cart' },
   programUrl: { type: String, default: '' },
   questsUrl: { type: String, default: '' },
@@ -99,6 +100,9 @@ const displayBalance = computed(() => {
   return balance > 1000 ? `${Number((balance / 1000).toFixed(1))}k` : String(balance)
 })
 const isExpanded = computed(() => props.version === 'v2' || props.version === 'v2.2')
+const usesGlass = computed(() =>
+  props.programSurface ? props.programSurface === 'glass' : props.version.endsWith('.2'),
+)
 const animationId = useId()
 const animationRun = ref(0)
 const shopAnimationAssets = new Map([
@@ -157,11 +161,14 @@ return (_ctx, _cache) => {
       src: _unref(topGlow),
       alt: ""
     }, null, 8 /* PROPS */, _hoisted_2),
-    _createVNode(LoyaltyProgram, {
-      variant: props.programVariant,
-      light: props.version === 'v1.2' || props.version === 'v2.2',
-      url: props.programUrl
-    }, null, 8 /* PROPS */, ["variant", "light", "url"]),
+    (!isExpanded.value)
+      ? (_openBlock(), _createBlock(LoyaltyProgram, {
+          key: 0,
+          variant: props.programVariant,
+          light: usesGlass.value,
+          url: props.programUrl
+        }, null, 8 /* PROPS */, ["variant", "light", "url"]))
+      : _createCommentVNode("v-if", true),
     (isExpanded.value)
       ? (_openBlock(), _createElementBlock("div", _hoisted_3, [
           _cache[0] || (_cache[0] = _createElementVNode("span", {
@@ -169,9 +176,10 @@ return (_ctx, _cache) => {
             "aria-hidden": "true"
           }, null, -1 /* CACHED */)),
           _createVNode(LoyaltyExpandedProfile, {
-            glass: props.version === 'v2.2',
-            level: props.level
-          }, null, 8 /* PROPS */, ["glass", "level"])
+            glass: usesGlass.value,
+            level: props.level,
+            "program-url": props.programUrl
+          }, null, 8 /* PROPS */, ["glass", "level", "program-url"])
         ]))
       : (_openBlock(), _createElementBlock("div", _hoisted_4, [
           _cache[1] || (_cache[1] = _createElementVNode("span", {
@@ -212,7 +220,7 @@ return (_ctx, _cache) => {
                           alt: ""
                         }, null, 8 /* PROPS */, _hoisted_13),
                         _createElementVNode("img", {
-                          src: props.version === 'v1.2' ? _unref(wideLettering) : _unref(freeSpinsLettering),
+                          src: usesGlass.value ? _unref(wideLettering) : _unref(freeSpinsLettering),
                           alt: ""
                         }, null, 8 /* PROPS */, _hoisted_14)
                       ], 8 /* PROPS */, _hoisted_12)

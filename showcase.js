@@ -1,6 +1,9 @@
 const tabList = document.querySelector('.versions')
 const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'))
 const programOptions = Array.from(document.querySelectorAll('[data-program-variant]'))
+const programArtOptions = document.querySelector('#program-art-options')
+const surfaceOptions = Array.from(document.querySelectorAll('[data-program-surface]'))
+const solidOption = document.querySelector('[data-program-surface="solid"]')
 const animationOptions = Array.from(document.querySelectorAll('[data-shop-animation]'))
 const levelSelect = document.querySelector('#loyalty-level')
 const panel = document.querySelector('#version-preview')
@@ -9,12 +12,18 @@ const mobileLink = panel.querySelector('.preview__mobile')
 const profileUrl = new URL(mobileLink.href)
 const profileOrigin = new URL(profileFrame.src).origin
 const requested = new URLSearchParams(location.search)
+const requestedVersion = requested.get('version')
+const requestedSurface = requested.get('surface')
+const initialVersion = requestedVersion === 'v2' || requestedVersion === 'v2.2' ? 'v2' : 'v1'
 const requestedLevel = requested.get('level')
 if (Array.from(levelSelect.options).some((option) => option.value === requestedLevel)) {
   levelSelect.value = requestedLevel
 }
 let activeVersion = 'v1'
 let activeProgram = requested.get('program') === '2' ? '2' : '1'
+let activeSurface = requestedSurface === 'glass' || (requestedSurface !== 'solid' && ['v1.2', 'v2.2'].includes(requestedVersion))
+  ? 'glass'
+  : 'solid'
 const requestedAnimation = requested.get('animation')
 let activeAnimation = animationOptions.some((option) => option.dataset.shopAnimation === requestedAnimation)
   ? requestedAnimation
@@ -25,6 +34,7 @@ function syncPreview() {
     type: 'olymp:profile-selection',
     version: activeVersion,
     program: activeProgram,
+    surface: activeSurface,
     animation: activeAnimation,
     level: levelSelect.value,
   }, profileOrigin)
@@ -42,8 +52,10 @@ function updatePreview() {
     if (activeVersion === 'v1') url.searchParams.delete('version')
     else url.searchParams.set('version', activeVersion)
     url.searchParams.delete('size')
-    if (activeProgram === '1') url.searchParams.delete('program')
+    if (activeVersion === 'v2' || activeProgram === '1') url.searchParams.delete('program')
     else url.searchParams.set('program', activeProgram)
+    if (activeSurface === 'solid') url.searchParams.delete('surface')
+    else url.searchParams.set('surface', activeSurface)
     if (activeAnimation === 'cart') url.searchParams.delete('animation')
     else url.searchParams.set('animation', activeAnimation)
     if (levelSelect.value === '1') url.searchParams.delete('level')
@@ -63,6 +75,8 @@ function updatePreview() {
 
 function selectVersion(tab, focus = false) {
   activeVersion = tab.dataset.version
+  programArtOptions.hidden = activeVersion === 'v2'
+  solidOption.textContent = activeVersion === 'v2' ? 'Цветная' : 'Тёмная'
   for (const item of tabs) {
     const selected = item === tab
     item.setAttribute('aria-selected', String(selected))
@@ -85,6 +99,13 @@ for (const option of programOptions) {
   option.addEventListener('click', () => {
     activeProgram = option.dataset.programVariant
     updatePressedOptions(programOptions, 'programVariant', activeProgram)
+    updatePreview()
+  })
+}
+for (const option of surfaceOptions) {
+  option.addEventListener('click', () => {
+    activeSurface = option.dataset.programSurface
+    updatePressedOptions(surfaceOptions, 'programSurface', activeSurface)
     updatePreview()
   })
 }
@@ -113,5 +134,6 @@ tabList.addEventListener('keydown', (event) => {
 })
 
 updatePressedOptions(programOptions, 'programVariant', activeProgram)
+updatePressedOptions(surfaceOptions, 'programSurface', activeSurface)
 updatePressedOptions(animationOptions, 'shopAnimation', activeAnimation)
-selectVersion(tabs.find((tab) => tab.dataset.version === requested.get('version')) || tabs[0])
+selectVersion(tabs.find((tab) => tab.dataset.version === initialVersion))

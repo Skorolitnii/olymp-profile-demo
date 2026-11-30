@@ -3,7 +3,7 @@
   display: grid;
   gap: var(--gap-sm);
 }
-.loyalty-expanded-profile__identity, .loyalty-expanded-profile__level-row, .loyalty-expanded-profile__progress, .loyalty-expanded-profile__caption, .loyalty-expanded-profile__reward {
+.loyalty-expanded-profile__identity, .loyalty-expanded-profile__badge, .loyalty-expanded-profile__level-row, .loyalty-expanded-profile__progress, .loyalty-expanded-profile__caption, .loyalty-expanded-profile__reward {
   display: flex;
   align-items: center;
 }
@@ -19,8 +19,20 @@
   justify-items: start;
   gap: var(--gap-2xs);
 }
-.loyalty-expanded-profile__name, .loyalty-expanded-profile__level {
+.loyalty-expanded-profile__name, .loyalty-expanded-profile__level, .loyalty-expanded-profile__badge h2 {
   margin: 0;
+}
+.loyalty-expanded-profile__badge {
+  gap: var(--gap-xs);
+  padding: var(--padding-2xs);
+  border-radius: var(--border-radius-full);
+  background-color: var(--color-background-page-lvl-2);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.loyalty-expanded-profile__badge:focus-visible {
+  outline: var(--border-width-sm) solid var(--color-border-interactive-focus);
 }
 .loyalty-expanded-profile__level-row {
   gap: var(--gap-xs);
@@ -89,3 +101,15 @@
   top: 33.34%;
   left: 23.96%;
 }
+
+/* ds-custom:loyalty-badge-surface */
+.loyalty-expanded-profile__badge {
+  background-image: radial-gradient(ellipse 100% 100% at top, rgba(181, 181, 181, 0.48), rgba(181, 181, 181, 0.32) 51.5%, transparent);
+}
+.loyalty-expanded-profile__badge_glass {
+  background-color: var(--color-background-interactive-fourth-default);
+  background-image: none;
+  backdrop-filter: blur(8px);
+}
+
+/* /ds-custom */

@@ -4,9 +4,9 @@
 <link rel="stylesheet" href="./app/components/LoyaltyRanking.vue.css?rev=level-ranking">
 <link rel="stylesheet" href="./app/components/LoyaltyVipBadge.vue.css?rev=vip-levels">
 <link rel="stylesheet" href="./app/components/LoyaltyAvatar.vue.css?rev=games-levels">
-<link rel="stylesheet" href="./app/components/LoyaltyExpandedProfile.vue.css?rev=vertical-games">
+<link rel="stylesheet" href="./app/components/LoyaltyExpandedProfile.vue.css?rev=two-variants">
 <link rel="stylesheet" href="./app/components/LoyaltyProgram.vue.css?rev=vertical-games">
-<link rel="stylesheet" href="./app/components/LoyaltyWidget.vue.css?rev=vertical-games">
+<link rel="stylesheet" href="./app/components/LoyaltyWidget.vue.css?rev=two-variants">
 <link rel="stylesheet" href="./app/components/ProfileBalance.vue.css">
 <link rel="stylesheet" href="./app/components/ProfileMenu.vue.css">
 <link rel="stylesheet" href="./app/components/ProfileGames.vue.css?rev=vertical-games">
@@ -36,21 +36,27 @@ try {
   const core = await import('@gamesite/game-core');
   const { setMessages } = await import('vue-i18n');
   setMessages((await import("./app/i18n/ru.js?rev=vertical-games")).default);
-  const Entry = (await import("./app/pages/LoyaltyPage.vue.js?rev=vertical-games")).default;
-  const versions = new Set(['v1', 'v1.2', 'v2', 'v2.2']);
+  const Entry = (await import("./app/pages/LoyaltyPage.vue.js?rev=two-variants")).default;
+  const versions = new Set(['v1', 'v2']);
   const animations = new Set(['cart', 'chips', 'gifts', 'chest']);
   const programs = new Set(['1', '2']);
+  const surfaces = new Set(['solid', 'glass']);
   const levels = new Set(['1', '2', '3', '4', '5', '6']);
   const params = new URLSearchParams(location.search);
   const requestedVersion = params.get('version');
-  const version = shallowRef(versions.has(requestedVersion) ? requestedVersion : 'v1');
+  const version = shallowRef(['v2', 'v2.2'].includes(requestedVersion) ? 'v2' : 'v1');
   const requestedAnimation = params.get('animation');
   const shopAnimation = shallowRef(animations.has(requestedAnimation) ? requestedAnimation : 'cart');
   const program = shallowRef(params.get('program') === '2' ? '2' : '1');
+  const requestedSurface = params.get('surface');
+  const surface = shallowRef(surfaces.has(requestedSurface)
+    ? requestedSurface
+    : ['v1.2', 'v2.2'].includes(requestedVersion) ? 'glass' : 'solid');
   const requestedLevel = params.get('level');
   const level = shallowRef(levels.has(requestedLevel) ? requestedLevel : '1');
   const app = createApp({ render: () => h(Entry, {
-    key: version.value, version: version.value, shopAnimation: shopAnimation.value, programVariant: program.value, level: Number(level.value),
+    key: version.value, version: version.value, shopAnimation: shopAnimation.value,
+    programVariant: program.value, programSurface: surface.value, level: Number(level.value),
   }) });
   app.config.errorHandler = fail;
   app.use(createVfm());
@@ -68,11 +74,12 @@ try {
     window.addEventListener('message', (event) => {
       if (event.origin !== location.origin || event.source !== window.parent) return;
       const message = event.data;
-      if (message?.type !== 'olymp:profile-selection' || !versions.has(message.version) || !animations.has(message.animation) || !programs.has(message.program) || !levels.has(message.level)) return;
-      if (version.value !== message.version || shopAnimation.value !== message.animation || program.value !== message.program || level.value !== message.level) window.scrollTo(0, 0);
+      if (message?.type !== 'olymp:profile-selection' || !versions.has(message.version) || !animations.has(message.animation) || !programs.has(message.program) || !surfaces.has(message.surface) || !levels.has(message.level)) return;
+      if (version.value !== message.version || shopAnimation.value !== message.animation || program.value !== message.program || surface.value !== message.surface || level.value !== message.level) window.scrollTo(0, 0);
       version.value = message.version;
       shopAnimation.value = message.animation;
       program.value = message.program;
+      surface.value = message.surface;
       level.value = message.level;
     });
     window.parent.postMessage({ type: 'olymp:profile-ready' }, location.origin);

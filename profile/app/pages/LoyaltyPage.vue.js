@@ -8,7 +8,7 @@ const _hoisted_1 = {
 const _hoisted_2 = { class: "loyalty-page__body" }
 
 import { computed, onMounted, onUnmounted, ref } from 'vue'
-import LoyaltyWidget from "../components/LoyaltyWidget.vue.js?rev=vertical-games";
+import LoyaltyWidget from "../components/LoyaltyWidget.vue.js?rev=two-variants";
 import ProfileBalance from "../components/ProfileBalance.vue.js";
 import ProfileGames from "../components/ProfileGames.vue.js?rev=vertical-games";
 import ProfileMenu from "../components/ProfileMenu.vue.js";
@@ -21,6 +21,7 @@ export default {
   version: { type: String, default: 'v1' },
   level: { type: Number, default: 1 },
   programVariant: { type: String, default: '1' },
+  programSurface: { type: String, default: '' },
   shopAnimation: { type: String, default: 'cart' },
   links: { type: Object, default: () => ({}) },
   navLinks: { type: Object, default: () => ({}) },
@@ -108,11 +109,12 @@ return (_ctx, _cache) => {
         version: _unref(version),
         level: level.value,
         "program-variant": props.programVariant,
+        "program-surface": props.programSurface,
         "shop-animation": props.shopAnimation,
         "program-url": props.links.loyalty,
         "quests-url": props.links.quests,
         "shop-url": props.links.bonusShop
-      }, null, 8 /* PROPS */, ["version", "level", "program-variant", "shop-animation", "program-url", "quests-url", "shop-url"])
+      }, null, 8 /* PROPS */, ["version", "level", "program-variant", "program-surface", "shop-animation", "program-url", "quests-url", "shop-url"])
     ], 512 /* NEED_PATCH */),
     _createElementVNode("main", _hoisted_2, [
       _createVNode(ProfileBalance, {

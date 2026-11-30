@@ -42,7 +42,7 @@ body {
 
 .versions {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   inline-size: min(100%, 448px);
   gap: var(--gap-xs);
   padding: var(--padding-2xs);
@@ -128,6 +128,10 @@ body {
 .preview-setting__label {
   color: var(--color-text-secondary);
   font-size: 0.875rem;
+}
+
+.preview-setting[hidden] {
+  display: none;
 }
 
 @media (max-width: 28rem) {

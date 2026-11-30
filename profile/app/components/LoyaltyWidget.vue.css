@@ -30,6 +30,7 @@
   position: relative;
   z-index: 1;
   margin-block-end: calc(-1 * var(--padding-xs));
+  margin-block-start: calc(-1 * var(--padding-xs));
   margin-inline: calc(-1 * var(--padding-sm));
   padding: var(--padding-xs) var(--padding-sm);
 }
