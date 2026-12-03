@@ -7,8 +7,8 @@
     <title>Редизайн ПЛ в Профиле</title>
     <link rel="stylesheet" href="./profile/rt/fonts.css">
     <link rel="stylesheet" href="./profile/rt/base.css">
-    <link rel="stylesheet" href="./showcase.css?rev=two-variants">
-    <script src="./showcase.js?rev=two-variants" defer></script>
+    <link rel="stylesheet" href="./showcase.css?rev=animation-downloads">
+    <script src="./showcase.js?rev=animation-downloads" defer></script>
   </head>
   <body>
     <main class="showcase">
@@ -16,60 +16,34 @@
         <img class="showcase__logo" src="./assets/olymp.svg" alt="Olymp" width="131" height="25">
         <h1>Редизайн ПЛ в Профиле</h1>
       </header>
-      <div class="versions" role="tablist" aria-label="Версии шапки">
-        <button id="version-v1" class="versions__tab" type="button" role="tab" data-version="v1" aria-selected="true" aria-controls="version-preview">Вариант 1</button>
-        <button id="version-v2" class="versions__tab" type="button" role="tab" data-version="v2" aria-selected="false" aria-controls="version-preview" tabindex="-1">Вариант 2</button>
-      </div>
-      <div class="preview" id="version-preview" role="tabpanel" aria-labelledby="version-v1">
-        <div class="preview__controls">
-          <div class="preview__profile-settings">
-            <div class="preview-setting" id="program-art-options" role="group" aria-label="Картинка плашки программы лояльности">
-              <span class="preview-setting__label" aria-hidden="true">Картинка</span>
-              <div class="preview-setting__options">
-                <button class="preview-setting__option" type="button" data-program-variant="1" aria-pressed="true">Храм</button>
-                <button class="preview-setting__option" type="button" data-program-variant="2" aria-pressed="false">Карта</button>
-              </div>
-            </div>
-            <div class="preview-setting" role="group" aria-label="Цвет плашки программы лояльности">
-              <span class="preview-setting__label" aria-hidden="true">Цвет плашки</span>
-              <div class="preview-setting__options">
-                <button class="preview-setting__option" type="button" data-program-surface="solid" aria-pressed="true">Тёмная</button>
-                <button class="preview-setting__option" type="button" data-program-surface="glass" aria-pressed="false">Полупрозрачная</button>
-              </div>
-            </div>
-            <label class="preview-setting">
-              <span class="preview-setting__label">Уровень</span>
-              <select class="preview-setting__select" id="loyalty-level">
-                <option value="1">1</option>
-                <option value="2">2</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
-                <option value="6">6</option>
-              </select>
-            </label>
+      <section class="preview" id="version-preview" aria-label="Превью профиля Olymp">
+        <div class="shop-animation" role="group" aria-label="Анимация магазина бонусов">
+          <div class="shop-animation__item">
+            <button class="shop-animation__option" type="button" data-shop-animation="cart" aria-pressed="true">Корзинка</button>
+            <a class="shop-animation__download" href="./profile/app/assets/cart-new-animated.svg" download aria-label="Скачать анимацию «Корзинка», SVG">Скачать</a>
+            <span class="shop-animation__size">SVG · 143,8 КБ</span>
           </div>
-          <div class="preview-setting shop-animation" role="group" aria-label="Анимация магазина бонусов">
-            <span class="preview-setting__label shop-animation__label" aria-hidden="true">Анимация</span>
-            <div class="preview-setting__options shop-animation__options">
-              <button class="preview-setting__option" type="button" data-shop-animation="cart" aria-pressed="true">Корзинка</button>
-              <button class="preview-setting__option" type="button" data-shop-animation="chips" aria-pressed="false">Фишки</button>
-              <button class="preview-setting__option" type="button" data-shop-animation="gifts" aria-pressed="false">Подарки</button>
-              <button class="preview-setting__option" type="button" data-shop-animation="chest" aria-pressed="false">Сундук</button>
-            </div>
-            <p class="shop-animation__sizes" aria-label="Размеры файлов анимаций">
-              <span>Корзинка 143,8 КБ</span>
-              <span>Фишки 32,3 КБ</span>
-              <span>Подарки 57,2 КБ</span>
-              <span>Сундук 209,7 КБ</span>
-            </p>
+          <div class="shop-animation__item">
+            <button class="shop-animation__option" type="button" data-shop-animation="chips" aria-pressed="false">Фишки</button>
+            <a class="shop-animation__download" href="./profile/app/assets/bonus-shop-chips.svg" download aria-label="Скачать анимацию «Фишки», SVG">Скачать</a>
+            <span class="shop-animation__size">SVG · 32,3 КБ</span>
+          </div>
+          <div class="shop-animation__item">
+            <button class="shop-animation__option" type="button" data-shop-animation="gifts" aria-pressed="false">Подарки</button>
+            <a class="shop-animation__download" href="./profile/app/assets/gifts-animated.svg" download aria-label="Скачать анимацию «Подарки», SVG">Скачать</a>
+            <span class="shop-animation__size">SVG · 57,2 КБ</span>
+          </div>
+          <div class="shop-animation__item">
+            <button class="shop-animation__option" type="button" data-shop-animation="chest" aria-pressed="false">Сундук</button>
+            <a class="shop-animation__download" href="./downloads/chest-animation.zip" download aria-label="Скачать анимацию «Сундук», ZIP">Скачать</a>
+            <span class="shop-animation__size">ZIP · 203,2 КБ</span>
           </div>
         </div>
         <div class="preview__frame">
-          <iframe class="preview__screen" src="./profile/index.html?rev=map-hidpi" title="Интерактивное превью профиля Olymp"></iframe>
+          <iframe class="preview__screen" src="./profile/index.html?rev=animation-downloads" title="Интерактивное превью профиля Olymp"></iframe>
         </div>
-        <a class="preview__mobile" href="./profile/index.html?rev=map-hidpi">Mobile demo</a>
-      </div>
+        <a class="preview__mobile" href="./profile/index.html?rev=animation-downloads">Mobile demo</a>
+      </section>
     </main>
   </body>
 </html>
